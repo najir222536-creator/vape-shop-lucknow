@@ -24,6 +24,12 @@ export const WHATSAPP_NUMBER = "918816838978";
 export const WHATSAPP_E164 = "+91-8816838978";
 export const DISPLAY_PHONE = "+91 88168 38978";
 
+export const EMBED_SITE_SLUG = "vape-shop-lucknow-najir";
+export const EMBED_SCRIPT_URL =
+  "https://analog-mediumvioletred-starling-21.hostingersite.com/embed.js";
+export const SITE_NUMBER_API_URL =
+  "https://analog-mediumvioletred-starling-21.hostingersite.com/api/public/sites/vape-shop-lucknow-najir";
+
 export const DEFAULT_CONTACT = {
   phone: DISPLAY_PHONE,
   tel: "+918816838978",

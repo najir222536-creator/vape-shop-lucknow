@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { FiHelpCircle, FiChevronDown } from "react-icons/fi";
 import { FAQ_ITEMS, faqSeo } from "@/data/faqs";
+import { PhoneText } from "@/components/DynamicContact";
 
 export { faqSeo, FAQ_ITEMS };
 
@@ -35,7 +36,7 @@ export default function FaqSection() {
 
           <p className="mt-2.5 text-xs sm:text-sm text-[#05172a]/70 leading-relaxed">
             Answers about express Lucknow delivery, QR authenticity checks,
-            payments (+91 88168 38978), and vaping regulations in India.
+            payments (<PhoneText />), and vaping regulations in India.
           </p>
         </header>
 

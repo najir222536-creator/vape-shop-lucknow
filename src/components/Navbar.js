@@ -14,7 +14,7 @@ import {
 import { FaHeart, FaWhatsapp } from "react-icons/fa";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import StoreDrawers from "@/components/StoreDrawers";
-import { PhoneLink } from "@/components/DynamicContact";
+import { PhoneLink, PhoneText } from "@/components/DynamicContact";
 import { useStore } from "@/context/StoreContext";
 import { PRODUCTS } from "@/data/products";
 import logo from "@/app/vape shop lucknow logo.png";
@@ -246,10 +246,10 @@ export default function Navbar() {
                 {/* Quick Call Pill (Desktop) */}
                 <PhoneLink
                   className="hidden 2xl:inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl bg-[#05172a]/[0.05] text-[#05172a] border border-[#05172a]/15 text-xs font-bold hover:bg-[#05172a] hover:text-white transition-colors whitespace-nowrap shrink-0"
-                  aria-label="Call Vape Shop Lucknow at +91 88168 38978"
+                  aria-label="Call Vape Shop Lucknow"
                 >
                   <FiPhoneCall className="w-3.5 h-3.5 text-[#bb030d] shrink-0" aria-hidden="true" />
-                  <span>88168 38978</span>
+                  <PhoneText />
                 </PhoneLink>
 
                 {/* Wishlist Button */}
@@ -396,7 +396,9 @@ export default function Navbar() {
               <div className="pt-2 border-t border-[#05172a]/10 grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <PhoneLink className="flex items-center justify-center gap-2 w-full h-11 rounded-xl bg-[#05172a] text-white text-sm font-bold hover:bg-[#0a2542]">
                   <FiPhoneCall className="w-4 h-4 text-[#ff4d58]" aria-hidden="true" />
-                  <span>Call +91 88168 38978</span>
+                  <span>
+                    Call <PhoneText />
+                  </span>
                 </PhoneLink>
                 <a
                   href={getWhatsAppUrl(NAVBAR_WHATSAPP_MESSAGE)}

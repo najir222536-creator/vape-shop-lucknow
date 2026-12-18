@@ -34,7 +34,7 @@ const FEEDBACK_CARDS = [
     id: "seamless-cod-upi",
     category: "Easy UPI & COD",
     quote:
-      "Smooth WhatsApp ordering on 8816838978 with instant UPI confirmation and polite rider delivery in Aliganj.",
+      "Smooth WhatsApp ordering with instant UPI confirmation and polite rider delivery in Aliganj.",
     location: "Aliganj, Lucknow",
   },
 ];

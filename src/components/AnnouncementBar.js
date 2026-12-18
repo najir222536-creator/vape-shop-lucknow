@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { WhatsAppLink, PhoneLink } from "@/components/DynamicContact";
+import { WhatsAppLink, PhoneLink, PhoneText } from "@/components/DynamicContact";
 
 const ANNOUNCEMENTS = [
   {
@@ -19,7 +19,9 @@ const ANNOUNCEMENTS = [
     highlight: "Cash on Delivery (COD)",
   },
   {
-    text: "21+ Adults Only • Call / WhatsApp +91 88168 38978 for Express Order",
+    text: "21+ Adults Only • Call / WhatsApp",
+    showPhone: true,
+    suffix: "for Express Order",
     whatsappMessage:
       "Hi Vape Shop Lucknow (vapeshopinlucknow.com), I need help with an order.",
   },
@@ -61,6 +63,12 @@ function AnnouncementTrack({ isDuplicate = false }) {
               className="hover:text-white font-semibold transition-colors underline-offset-2 hover:underline"
             >
               {item.text}
+              {item.showPhone && (
+                <>
+                  {" "}
+                  <PhoneText /> {item.suffix}
+                </>
+              )}
             </WhatsAppLink>
           ) : item.href ? (
             <Link
@@ -69,6 +77,12 @@ function AnnouncementTrack({ isDuplicate = false }) {
               className="hover:text-white transition-colors underline-offset-2 hover:underline"
             >
               {item.text}
+              {item.showPhone && (
+                <>
+                  {" "}
+                  <PhoneText /> {item.suffix}
+                </>
+              )}
             </Link>
           ) : (
             <span>{renderHighlightedText(item.text, item.highlight)}</span>

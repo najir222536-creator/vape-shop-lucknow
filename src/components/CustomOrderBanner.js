@@ -1,6 +1,6 @@
 import { FiExternalLink, FiBox, FiPhoneCall } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
-import { WhatsAppLink, PhoneLink } from "@/components/DynamicContact";
+import { WhatsAppLink, PhoneLink, PhoneText } from "@/components/DynamicContact";
 
 const CUSTOM_ORDER_WHATSAPP_MESSAGE =
   "Hi Vape Shop Lucknow (vapeshopinlucknow.com), I am looking for a specific device, pod cartridge, or coil.";
@@ -52,7 +52,7 @@ export default function CustomOrderBanner() {
           <div className="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
             <PhoneLink className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-[#05172a] text-white text-xs sm:text-sm font-bold hover:bg-[#0a2542] transition-all">
               <FiPhoneCall className="w-4 h-4 text-[#ff4d58]" aria-hidden="true" />
-              <span>+91 88168 38978</span>
+              <PhoneText />
             </PhoneLink>
 
             <WhatsAppLink

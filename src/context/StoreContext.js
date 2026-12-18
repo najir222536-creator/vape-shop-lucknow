@@ -4,10 +4,16 @@ import {
   createContext,
   useContext,
   useState,
+  useEffect,
   useCallback,
   useSyncExternalStore,
 } from "react";
-import { DEFAULT_CONTACT, buildWhatsAppUrl } from "@/lib/site";
+import {
+  DEFAULT_CONTACT,
+  SITE_NUMBER_API_URL,
+  normalizeSiteContact,
+  buildWhatsAppUrl,
+} from "@/lib/site";
 
 const StoreContext = createContext(null);
 
@@ -83,7 +89,33 @@ export function StoreProvider({ children }) {
 
   const [cartOpen, setCartOpen] = useState(false);
   const [wishlistOpen, setWishlistOpen] = useState(false);
-  const contact = DEFAULT_CONTACT;
+  const [contact, setContact] = useState(DEFAULT_CONTACT);
+
+  useEffect(() => {
+    let active = true;
+
+    const handleLoaded = (event) => {
+      if (active && event?.detail) {
+        setContact(normalizeSiteContact(event.detail));
+      }
+    };
+
+    window.addEventListener("siteNumberLoaded", handleLoaded);
+
+    fetch(`${SITE_NUMBER_API_URL}?t=${Date.now()}`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data) {
+          setContact(normalizeSiteContact(data));
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+      window.removeEventListener("siteNumberLoaded", handleLoaded);
+    };
+  }, []);
 
   const getWhatsAppUrl = useCallback(
     (text = "") => buildWhatsAppUrl(contact.whatsappDigits, text),

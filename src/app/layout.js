@@ -8,6 +8,8 @@ import {
   SITE_DOMAIN,
   SITE_NAME,
   WHATSAPP_E164,
+  EMBED_SCRIPT_URL,
+  EMBED_SITE_SLUG,
   absoluteUrl,
 } from "@/lib/site";
 import { LUCKNOW_LOCATIONS } from "@/data/locations";
@@ -232,6 +234,11 @@ export default function RootLayout({ children }) {
           <Footer />
           <FloatingWhatsApp />
         </StoreProvider>
+        <script
+          src={EMBED_SCRIPT_URL}
+          data-site={EMBED_SITE_SLUG}
+          defer
+        />
       </body>
     </html>
   );

@@ -6,7 +6,7 @@ import { FaWhatsapp, FaStar } from "react-icons/fa";
 import { CATEGORY_PAGES, LUCKNOW_LOCATIONS } from "@/data/locations";
 import { PRODUCTS, getDiscountPercent } from "@/data/products";
 import { SITE_URL, SITE_DOMAIN, SITE_NAME, absoluteUrl } from "@/lib/site";
-import { WhatsAppLink, PhoneLink } from "@/components/DynamicContact";
+import { WhatsAppLink, PhoneLink, PhoneText } from "@/components/DynamicContact";
 
 export function generateStaticParams() {
   return CATEGORY_PAGES.map((cat) => ({
@@ -174,7 +174,7 @@ export default async function CategoryPage({ params }) {
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               <PhoneLink className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#05172a] text-white text-xs sm:text-sm font-bold hover:bg-[#0a2542] transition-all">
                 <FiPhoneCall className="w-4 h-4 text-[#ff4d58]" />
-                <span>+91 88168 38978</span>
+                <PhoneText />
               </PhoneLink>
               <WhatsAppLink
                 message={whatsappMessage}

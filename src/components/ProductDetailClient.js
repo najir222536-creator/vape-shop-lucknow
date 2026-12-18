@@ -19,7 +19,7 @@ import {
 import { FaStar, FaHeart, FaWhatsapp } from "react-icons/fa";
 import { getDiscountPercent } from "@/data/products";
 import { useStore } from "@/context/StoreContext";
-import { PhoneLink } from "@/components/DynamicContact";
+import { PhoneLink, PhoneText } from "@/components/DynamicContact";
 import { absoluteUrl } from "@/lib/site";
 
 export default function ProductDetailClient({ product, relatedProducts }) {
@@ -364,7 +364,7 @@ export default function ProductDetailClient({ product, relatedProducts }) {
 
                   <PhoneLink className="flex items-center justify-center gap-2 h-12 rounded-full border-2 border-zinc-200 bg-white text-[#05172a] text-sm font-bold hover:border-[#bb030d] hover:text-[#bb030d] transition-all">
                     <FiPhoneCall className="w-4 h-4 text-[#bb030d]" aria-hidden="true" />
-                    <span>88168 38978</span>
+                    <PhoneText />
                   </PhoneLink>
                 </div>
               </div>
@@ -427,7 +427,7 @@ export default function ProductDetailClient({ product, relatedProducts }) {
               </li>
               <li>
                 <strong className="text-[#05172a]">Direct Support:</strong>{" "}
-                Call or WhatsApp +91 88168 38978 for instant dispatch updates.
+                Call or WhatsApp <PhoneText /> for instant dispatch updates.
               </li>
             </ul>
           </section>

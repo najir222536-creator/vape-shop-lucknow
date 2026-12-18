@@ -20,7 +20,7 @@ import {
   WHATSAPP_E164,
   absoluteUrl,
 } from "@/lib/site";
-import { WhatsAppLink, PhoneLink } from "@/components/DynamicContact";
+import { WhatsAppLink, PhoneLink, PhoneText } from "@/components/DynamicContact";
 
 export function generateStaticParams() {
   return LUCKNOW_LOCATIONS.map((loc) => ({
@@ -257,7 +257,7 @@ export default async function LocationPage({ params }) {
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               <PhoneLink className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#05172a] text-white text-xs sm:text-sm font-bold hover:bg-[#0a2542] transition-all">
                 <FiPhoneCall className="w-4 h-4 text-[#ff4d58]" />
-                <span>+91 88168 38978</span>
+                <PhoneText />
               </PhoneLink>
               <WhatsAppLink
                 message={whatsappOrderMessage}
@@ -439,7 +439,7 @@ export default async function LocationPage({ params }) {
                 How do I order vapes in {loc.name}, Lucknow?
               </h3>
               <p className="mt-2 text-xs sm:text-sm text-[#05172a]/70 leading-relaxed">
-                Call or WhatsApp +91 88168 38978 or order online via{" "}
+                Call or WhatsApp <PhoneText /> or order online via{" "}
                 {SITE_DOMAIN}. Cash on Delivery (COD) and instant UPI are
                 available.
               </p>

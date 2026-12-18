@@ -9,7 +9,7 @@ import {
   FiArrowRight,
 } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
-import { WhatsAppLink, PhoneLink } from "@/components/DynamicContact";
+import { WhatsAppLink, PhoneLink, PhoneText } from "@/components/DynamicContact";
 import { SITE_DOMAIN } from "@/lib/site";
 
 const TRUST_HIGHLIGHTS = [
@@ -97,7 +97,7 @@ export default function HeroSeoHighlights() {
 
               <PhoneLink className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-[#05172a] text-white text-xs sm:text-sm font-bold hover:bg-[#0a2542] transition-all shadow-sm">
                 <FiPhoneCall className="w-4 h-4 text-[#ff4d58]" aria-hidden="true" />
-                <span>+91 88168 38978</span>
+                <PhoneText />
               </PhoneLink>
 
               <Link
